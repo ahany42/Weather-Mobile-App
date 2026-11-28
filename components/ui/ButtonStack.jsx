@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { View, Text, Pressable, StyleSheet } from "react-native";
 
+
 const tokens = {
   surface: "rgba(255,255,255,0.14)",
   surfaceSelected: "#ffffff",
@@ -11,9 +12,8 @@ const tokens = {
   fontSize: 14,
   radius: 999,
 };
-
-const ButtonStack = ({ options = [], selected, onSelect }) => {
-  const [internal, setInternal] = useState(options[0]);
+const ButtonStack = ({ options = [], selected, onSelect ,defaultValue=""}) => {
+  const [internal, setInternal] = useState(defaultValue || options[0]);
 
   // Parent controls selection if selected is provided
   const isControlled = selected !== undefined;
@@ -28,12 +28,12 @@ const ButtonStack = ({ options = [], selected, onSelect }) => {
   };
 
   return (
-    <View style={styles.container} accessibilityRole="radiogroup">
+    <View style={styles.buttonContainer} accessibilityRole="radiogroup">
       {options.map((option) => {
         const isActive = option === current;
 
         return (
-          <Pressable
+            <Pressable
             key={option}
             onPress={() => handlePress(option)}
             accessibilityRole="radio"
@@ -60,11 +60,12 @@ const ButtonStack = ({ options = [], selected, onSelect }) => {
 };
 
 const styles = StyleSheet.create({
-  container: {
+  buttonContainer: {
     flexDirection: "row",
-    gap: 6,
+    borderRadius: tokens.radius,
+    marginBottom: 10,
+    marginTop: 10,
   },
-
   button: {
     flex: 1,
     paddingVertical: 10,

@@ -1,7 +1,7 @@
 const theme = {
   colors: {
     primary: "#3498db",
-    background: "#121212",
+    background: "#3498db",
     text: "#ffffff",
     secondary: "#aaaaaa",
   },

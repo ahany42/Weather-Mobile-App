@@ -3,21 +3,23 @@ import theme from "./theme";
 
 const globalStyles = StyleSheet.create({
   container: {
-    flex: 1,
     backgroundColor: theme.colors.background,
-    padding: theme.spacing.large,
-   
+    marginBottom: theme.spacing.medium,
   },
-colors:{
-    primary:"#0F172A"
-},
-appContainer: {
-    flex: 1,
-    backgroundColor: "#ffffff",
+
+  colors: {
+    primary: "#0F172A",
+  },
+  appContainer: {
+    backgroundColor: theme.colors.background,
+    paddingLeft: theme.spacing.large,
+    paddingRight: theme.spacing.large,
+    paddingTop: theme.spacing.medium,
+    paddingBottom: theme.spacing.medium,
   },
   text: {
     color: "#",
-    fontSize: 30
+    fontSize: 30,
   },
 
   title: {

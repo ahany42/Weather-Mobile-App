@@ -5,11 +5,10 @@ import globalStyles from "./styles/global";
 export default function App() {
   return (
     <SafeAreaView style={globalStyles.appContainer}>
-
-    <View style={globalStyles.appSubContainer}>
-      <StatusBar style="auto" />
-      <HomeScreen />
-    </View>
+      <View style={globalStyles.appContainer}>
+        <StatusBar style="auto" />
+        <HomeScreen />
+      </View>
     </SafeAreaView>
   );
 }

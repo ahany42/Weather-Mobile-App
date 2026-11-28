@@ -1,16 +1,54 @@
 
 import { useEffect,useState } from "react";
-import { View, Text,SafeAreaView } from "react-native";
+import { View,ScrollView, Text,SafeAreaView } from "react-native";
 import Banner from "../components/ui/Banner";
+import ButtonStack from "../components/ui/ButtonStack";
+import styles from "../styles/global";
+import Location from "../components/ui/Location";
+import StatsPanel from "../components/ui/StatsPanel";
+import WeekPanel from "../components/ui/WeekPanel";
 export default function HomeScreen() {
+  const [selectedDate,setSelectedDate] = useState("Today");
+  const [selectedUnit,setSelectedUnit] = useState("C");
   return (
- <SafeAreaView>
-      <View >
+    <SafeAreaView>
+      <View>
+        <View style={styles.container}>
+          <ButtonStack
+            options={["C", "F"]}
+            onSelect={setSelectedUnit}
+            selected={selectedUnit}
+          />
+          <Location location="New York" date={selectedDate} />
+        </View>
+        <ScrollView>
+          <View>
 
-        <Banner />
+          <Banner date={selectedDate} selectedUnit={selectedUnit} />
+          </View>
+
+        <View style={styles.container}>
+          <ButtonStack
+            options={["Yesterday", "Today", "Tomorrow"]}
+            defaultValue="Today"
+            onSelect={setSelectedDate}
+            selected={selectedDate}
+            />
+        </View>
+        <StatsPanel feelsLike="30°" humidity="32%" wind="14 km/h" />
+        <WeekPanel
+          days={[
+            { day: "Today", low: 19, high: 32, icon: "sun" },
+            { day: "Fri", low: 20, high: 33, icon: "sun" },
+            { day: "Sat", low: 19, high: 30, icon: "part" },
+            { day: "Sun", low: 25, high: 38, icon: "part" },
+            { day: "Mon", low: 19, high: 30, icon: "cloud" },
+            { day: "Tue", low: 19, high: 35, icon: "Rain" },
+            { day: "Wed", low: 19, high: 30, icon: "storm" },
+          ]}
+          />
+          </ScrollView>
       </View>
-        
-    
     </SafeAreaView>
   );
 }
