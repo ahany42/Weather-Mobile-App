@@ -1,26 +1,19 @@
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
-
+import Feather from "@expo/vector-icons/Feather";
 const ICONS = {
   sun: { name: "sunny", color: "#ffd36b" },
   part: { name: "partly-sunny", color: "#ffffff" },
   cloud: { name: "cloud", color: "#ffffff" },
   rain: { name: "rainy", color: "#bfe0ff" },
+  wind: { name: "wind", color: "#dcdc56" },
 };
 
-export const DAYS = [
-  { day: "Today", low: 19, high: 32, icon: "sun" },
-  { day: "Fri", low: 20, high: 33, icon: "sun" },
-  { day: "Sat", low: 19, high: 30, icon: "part" },
-  { day: "Sun", low: 18, high: 27, icon: "cloud" },
-  { day: "Mon", low: 17, high: 25, icon: "rain" },
-  { day: "Tue", low: 17, high: 26, icon: "part" },
-  { day: "Wed", low: 18, high: 28, icon: "sun" },
-];
+
 
 // icon: "sun" | "part" | "cloud" | "rain"
 // Meant to sit on a colored / gradient background (translucent white card)
-const WeekPanel = ({ title = "This week", days = DAYS }) => {
+const WeekPanel = ({ title = "This week", days  }) => {
   const min = Math.min(...days.map((d) => d.low));
   const max = Math.max(...days.map((d) => d.high));
   const span = max - min || 1;
@@ -36,11 +29,15 @@ const WeekPanel = ({ title = "This week", days = DAYS }) => {
         return (
           <View key={item.day} style={[styles.row, i > 0 && styles.divider]}>
             <Text style={styles.day}>{item.day}</Text>
-            <Ionicons
-              name={(ICONS[item.icon] ?? ICONS.sun).name}
-              color={(ICONS[item.icon] ?? ICONS.sun).color}
-              size={24}
-            />
+            {ICONS[item.icon].name !== "wind" ? (
+              <Ionicons
+                name={ICONS[item.icon].name}
+                color={ICONS[item.icon].color}
+                size={24}
+              />
+            ) : (
+              <Feather name="wind" size={24} color={ICONS["wind"].color} />
+            )}
 
             <View style={styles.bar}>
               <Text style={[styles.temp, styles.low]}>{item.low}°</Text>

@@ -23,31 +23,31 @@ export default function HomeScreen() {
         </View>
         <ScrollView>
           <View>
-
-          <Banner date={selectedDate} selectedUnit={selectedUnit} />
+            <Banner date={selectedDate} selectedUnit={selectedUnit} />
           </View>
 
-        <View style={styles.container}>
-          <ButtonStack
-            options={["Yesterday", "Today", "Tomorrow"]}
-            defaultValue="Today"
-            onSelect={setSelectedDate}
-            selected={selectedDate}
+          <View style={styles.container}>
+            <ButtonStack
+              options={["Yesterday", "Today", "Tomorrow"]}
+              defaultValue="Today"
+              onSelect={setSelectedDate}
+              selected={selectedDate}
             />
-        </View>
-        <StatsPanel feelsLike="30°" humidity="32%" wind="14 km/h" />
-        <WeekPanel
-          days={[
-            { day: "Today", low: 19, high: 32, icon: "sun" },
-            { day: "Fri", low: 20, high: 33, icon: "sun" },
-            { day: "Sat", low: 19, high: 30, icon: "part" },
-            { day: "Sun", low: 25, high: 38, icon: "part" },
-            { day: "Mon", low: 19, high: 30, icon: "cloud" },
-            { day: "Tue", low: 19, high: 35, icon: "Rain" },
-            { day: "Wed", low: 19, high: 30, icon: "storm" },
-          ]}
+          </View>
+          <StatsPanel feelsLike="30°" humidity="32%" wind="14 km/h" />
+          <WeekPanel
+            title="This week"
+            days={[
+              { day: "Today", low: 19, high: 32, icon: "sun" },
+              { day: "Fri", low: 20, high: 33, icon: "sun" },
+              { day: "Sat", low: 19, high: 30, icon: "part" },
+              { day: "Sun", low: 25, high: 38, icon: "part" },
+              { day: "Mon", low: 19, high: 30, icon: "cloud" },
+              { day: "Tue", low: 19, high: 35, icon: "rain" },
+              { day: "Wed", low: 19, high: 30, icon: "wind" },
+            ]}
           />
-          </ScrollView>
+        </ScrollView>
       </View>
     </SafeAreaView>
   );
