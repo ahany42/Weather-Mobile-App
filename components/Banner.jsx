@@ -20,10 +20,10 @@ const getWeatherInfo = (code) => {
     return { label: "Foggy", icon: "cloud", color: "#B0BEC5" };
 
   if ([51, 53, 55, 56, 57].includes(code))
-    return { label: "Drizzle", icon: "rainy", color: "#7DD3FC" };
+    return { label: "Drizzle", icon: "rainy", color: "#063977" };
 
   if ([61, 63, 65, 66, 67, 80, 81, 82].includes(code))
-    return { label: "Rainy", icon: "rainy", color: "#60A5FA" };
+    return { label: "Rainy", icon: "rainy", color: "#063977" };
 
   if ([71, 73, 75, 77, 85, 86].includes(code))
     return { label: "Snowy", icon: "snow", color: "#A5F3FC" };

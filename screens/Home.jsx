@@ -115,6 +115,7 @@ export default function Home() {
             <WeekPanel
               latitude={coordinates?.latitude}
               longitude={coordinates?.longitude}
+              temperatureUnit={selectedUnit}
               title={
                 "This week" +
                 (selectedLocation ? ` in ${selectedLocation}` : "")
