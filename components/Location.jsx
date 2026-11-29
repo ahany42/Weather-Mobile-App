@@ -34,7 +34,6 @@ export default function Location({ location, setLocation, date }) {
 
       setLocation(addresses[0]?.city || "Unknown");
     } catch (error) {
-      console.log("Location error:", error);
     }
   };
 

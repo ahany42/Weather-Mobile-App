@@ -48,10 +48,6 @@ const StatsPanel = ({ latitude, longitude, date }) => {
 
         const result = await response.json();
 
-        console.log("Selected date:", formattedDate);
-        console.log("API timezone:", result.timezone);
-        console.log("API response:", result);
-
         const hourly = result.hourly;
 
         if (!hourly || !hourly.time?.length) {
@@ -86,9 +82,6 @@ const StatsPanel = ({ latitude, longitude, date }) => {
           wind_speed_10m: hourly.wind_speed_10m[index],
         };
 
-        console.log("Selected hour:", targetTime);
-        console.log("Selected weather:", weather);
-
         if (
           weather.apparent_temperature == null ||
           weather.relative_humidity_2m == null ||
@@ -113,7 +106,6 @@ const StatsPanel = ({ latitude, longitude, date }) => {
         ]);
       } catch (error) {
         if (error.name !== "AbortError") {
-          console.error("Stats API error:", error);
           setData(null);
         }
       } finally {

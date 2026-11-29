@@ -165,7 +165,6 @@ const Banner = ({ latitude, longitude, date, selectedUnit = "C" }) => {
         });
       } catch (error) {
         if (active) {
-          console.error("Banner weather error:", error);
           setWeather(null);
         }
       } finally {

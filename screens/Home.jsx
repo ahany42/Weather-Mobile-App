@@ -55,7 +55,6 @@ export default function Home() {
         }
       } catch (error) {
         if (error.name !== "AbortError") {
-          console.error("Geocoding error:", error);
         }
       }
     };
