@@ -1,6 +1,6 @@
 import { Text, View, StyleSheet } from "react-native";
-import theme from "../../styles/theme";
-import globalStyles from "../../styles/global";
+import theme from "../styles/theme";
+import globalStyles from "../styles/global";
 import { Ionicons } from "@expo/vector-icons";
 import {useState} from "react";
 const Banner = ({ date, selectedUnit }) => {

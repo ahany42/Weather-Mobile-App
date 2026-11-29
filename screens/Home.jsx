@@ -1,19 +1,19 @@
 
 import { useEffect,useState } from "react";
 import { View,ScrollView, Text,SafeAreaView } from "react-native";
-import Banner from "../components/ui/Banner";
-import ButtonStack from "../components/ui/ButtonStack";
+import Banner from "../components/Banner";
+import ButtonStack from "../components/ButtonStack";
 import styles from "../styles/global";
-import Location from "../components/ui/Location";
-import StatsPanel from "../components/ui/StatsPanel";
-import WeekPanel from "../components/ui/WeekPanel";
-export default function HomeScreen() {
+import Location from "../components/Location";
+import StatsPanel from "../components/StatsPanel";
+import WeekPanel from "../components/WeekPanel";
+export default function Home() {
   const [selectedDate,setSelectedDate] = useState("Today");
   const [selectedUnit,setSelectedUnit] = useState("C");
   return (
     <SafeAreaView>
-      <View>
-        <View style={styles.container}>
+      <View style={styles.container}>
+        <View>
           <ButtonStack
             options={["C", "F"]}
             onSelect={setSelectedUnit}
@@ -21,7 +21,7 @@ export default function HomeScreen() {
           />
           <Location location="New York" date={selectedDate} />
         </View>
-        <ScrollView>
+        <ScrollView style={styles.scrollContainer}>
           <View>
             <Banner date={selectedDate} selectedUnit={selectedUnit} />
           </View>

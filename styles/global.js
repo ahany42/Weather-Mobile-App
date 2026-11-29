@@ -3,10 +3,14 @@ import theme from "./theme";
 
 const globalStyles = StyleSheet.create({
   container: {
-    backgroundColor: theme.colors.background,
+    backgroundColor:theme.colors.background,
     marginBottom: theme.spacing.medium,
+    padding: theme.spacing.small,
   },
-
+  scrollContainer: {
+    marginBottom:150,
+    backgroundColor: theme.colors.background,
+  },
   colors: {
     primary: "#0F172A",
   },
@@ -15,7 +19,8 @@ const globalStyles = StyleSheet.create({
     paddingLeft: theme.spacing.large,
     paddingRight: theme.spacing.large,
     paddingTop: theme.spacing.medium,
-    paddingBottom: theme.spacing.medium,
+    paddingBottom: theme.spacing.large,
+    flex: 1,
   },
   text: {
     color: "#",

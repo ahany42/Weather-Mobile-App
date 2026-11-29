@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 
-import globalStyles from "../../styles/global";
+import globalStyles from "../styles/global";
 export default function Location({location,date}) {
   return (
     <View >
