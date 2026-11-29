@@ -7,7 +7,7 @@ export const STATS = [
 ];
 
 // Meant to sit on a colored / gradient background (translucent white card)
-const StatsPanel = ({ data = STATS }) => (
+const StatsPanel = ({ data = STATS , date,location }) => (
   <View style={styles.panel}>
     {data.map((item, i) => (
       <View key={item.label} style={[styles.stat, i > 0 && styles.divider]}>

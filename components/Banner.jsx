@@ -3,7 +3,7 @@ import theme from "../styles/theme";
 import globalStyles from "../styles/global";
 import { Ionicons } from "@expo/vector-icons";
 import {useState} from "react";
-const Banner = ({ date, selectedUnit }) => {
+const Banner = ({ location,date, selectedUnit }) => {
 
   return (
     <>
