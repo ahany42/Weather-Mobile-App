@@ -7,7 +7,7 @@ import styles from "../styles/global";
 import Location from "../components/Location";
 import StatsPanel from "../components/StatsPanel";
 import WeekPanel from "../components/WeekPanel";
-
+import HourlyWeather from "../components/HourlyWeather";
 export default function Home() {
   const [selectedDate, setSelectedDate] = useState("Today");
   const [selectedUnit, setSelectedUnit] = useState("C");
@@ -110,7 +110,12 @@ export default function Home() {
               longitude={coordinates?.longitude}
               date={selectedDate}
             />
-
+            <HourlyWeather
+              latitude={coordinates?.latitude}
+              longitude={coordinates?.longitude}
+              date={selectedDate}
+              temperatureUnit={selectedUnit}
+            />
             <WeekPanel
               latitude={coordinates?.latitude}
               longitude={coordinates?.longitude}
