@@ -6,10 +6,18 @@ This project was developed as a hands-on learning experience to practice React N
 
 ## Screenshots
 
-| Home Screen | Weather Details |
-|:---:|:---:|
-| ![Screenshot 1](./assets/images/image_1.jpeg) | ![Screenshot 2](./assets/images/image_2.jpeg) |
-| ![Screenshot 3](./assets/images/image_3.jpeg) | ![Screenshot 4](./assets/images/image_4.jpeg) |
+## Screenshots
+
+<table>
+  <tr>
+    <td><img src="./assets/images/image_1.jpeg" width="120"></td>
+    <td><img src="./assets/images/image_2.jpeg" width="120"></td>
+  </tr>
+  <tr>
+    <td><img src="./assets/images/image_3.jpeg" width="120"></td>
+    <td><img src="./assets/images/image_4.jpeg" width="120"></td>
+  </tr>
+</table>
 
 ## Features
 
