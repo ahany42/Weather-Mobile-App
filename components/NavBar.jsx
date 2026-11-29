@@ -125,9 +125,7 @@ const styles = StyleSheet.create({
     maxWidth: 300,
     borderRadius: 30,
     overflow: "hidden",
-    borderWidth: 1,
-    borderColor: "rgba(255,255,255,0.2)",
-    backgroundColor: "rgba(15,23,42,0.35)",
+    backgroundColor: "rgba(255,255,255,0.14)",
     padding: 4,
   },
 

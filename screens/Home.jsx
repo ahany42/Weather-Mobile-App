@@ -10,6 +10,8 @@ import WeekPanel from "../components/WeekPanel";
 export default function Home() {
   const [selectedDate,setSelectedDate] = useState("Today");
   const [selectedUnit,setSelectedUnit] = useState("C");
+  const [selectedLocation, setSelectedLocation] = useState("");
+
   return (
     <SafeAreaView>
       <View style={styles.container}>
@@ -19,7 +21,7 @@ export default function Home() {
             onSelect={setSelectedUnit}
             selected={selectedUnit}
           />
-          <Location location="New York" date={selectedDate} />
+          <Location location={selectedLocation} setLocation={setSelectedLocation} date={selectedDate} />
         </View>
         <ScrollView style={styles.scrollContainer}>
           <View>
