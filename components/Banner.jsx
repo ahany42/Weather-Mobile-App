@@ -197,7 +197,11 @@ const Banner = ({ latitude, longitude, date, selectedUnit = "C" }) => {
   return (
     <>
       <View style={styles.weather}>
-        <Ionicons name={weather.condition.icon} size={60} color={weather.condition.color} />
+        <Ionicons
+          name={weather.condition.icon}
+          size={60}
+          color={weather.condition.color}
+        />
         <Text style={styles.weatherCondition}>{weather.condition.label}</Text>
       </View>
 
@@ -209,7 +213,7 @@ const Banner = ({ latitude, longitude, date, selectedUnit = "C" }) => {
       </View>
 
       <Text style={styles.temps}>
-        High {Math.round(weather.high)}° Low {Math.round(weather.low)}°
+        Low {Math.round(weather.low)}°  High {Math.round(weather.high)}°
       </Text>
     </>
   );
